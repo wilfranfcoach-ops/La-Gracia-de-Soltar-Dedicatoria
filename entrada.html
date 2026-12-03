@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Gracia de Soltar - Entrada</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px}
+  .caja{max-width:420px;width:100%;text-align:center;padding-top:18px}
+  .portada{width:100%;max-width:220px;max-height:38vh;object-fit:contain;display:block;margin:0 auto 14px auto}
+  .pill{display:inline-block;background:#1a1a1a;border:1px solid #C9A24B;color:#E8C86A;padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:1px;margin-bottom:12px}
+  h1{color:#E8C86A;font-size:28px;margin-bottom:6px}
+  .sub{color:#ccc;font-size:15px;margin-bottom:16px}
+  .texto{color:#eee;font-size:16px;margin-bottom:12px}
+  input{width:100%;padding:14px 12px;font-size:17px;border-radius:12px;border:0;background:#fff;color:#000;text-align:center;margin-bottom:12px}
+  button{width:100%;padding:14px 12px;font-size:17px;font-weight:800;border:0;border-radius:12px;background:#C9A24B;color:#000;cursor:pointer}
+  .error{color:#ff7b7b;min-height:20px;font-size:14px;margin:8px 0}
+  .link{display:inline-block;margin-top:14px;color:#aaa;font-size:14px;text-decoration:underline;cursor:pointer;background:none;border:0}
+  .nota{margin-top:18px;color:#888;font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="caja">
+  <img class="portada" src="portada.jpg" alt="La Gracia de Soltar" onerror="this.style.display='none'">
+  <div class="pill">EDICIÓN PERSONALIZADA • LA GRACIA DE SOLTAR</div>
+  <h1>La Gracia de Soltar</h1>
+  <div class="sub">El camino para fluir y recibir</div>
+  <div class="texto">Escribe tu nombre para personalizar tu libro</div>
+  <input id="nombre" type="text" maxlength="40" placeholder="Tu nombre, como quieres que salga">
+  <button onclick="abrirLibro()">ABRIR MI LIBRO 📖</button>
+  <div id="error" class="error"></div>
+  <button class="link" onclick="entrarSinNombre()">Soy el autor, entrar sin nombre</button>
+  <div class="nota">Tu nombre solo se usa para poner la dedicatoria en tu libro.<br>Archivo entrada.html - va al lado de index.html y portada.jpg</div>
+</div>
+<script>
+function abrirLibro(){
+  var input = document.getElementById('nombre');
+  var nombre = input.value.trim();
+  if(!nombre){
+    document.getElementById('error').textContent = 'Escribe tu nombre primero';
+    input.focus();
+    return;
+  }
+  try{ localStorage.setItem('gracia_comprador', nombre); }catch(e){}
+  window.location.href = 'index.html?para=' + encodeURIComponent(nombre);
+}
+function entrarSinNombre(){
+  window.location.href = 'index.html';
+}
+document.getElementById('nombre').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ abrirLibro(); }
+});
+</script>
+</body>
+</html>
